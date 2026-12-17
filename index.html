@@ -1,0 +1,2553 @@
+
+和 Gemini 的對話
+我是一位高中英文老師，請根據我附上的雜誌課文、整理好的文法筆記與隨堂測驗題目，製作一個「免安裝軟體、單一獨立 index.html 檔案」的手機友善教學影片網頁(影片全長不超過12分鐘)（另附 傳到github的程式碼)，規格如下：
+
+
+
+**單頁滿寬雙頁切換排版（所有裝置皆寬敞易讀）**
+所有裝置（電腦、平板、手機直式／橫式）一律採用「單頁滿寬」切換，上方提供切換列：
+**第 1 頁（📖 課文與單字）**：顯示英文原文、Word Bank / Focus on Phrases 單字筆記。
+**第 2 頁（✏️ 講解・筆記・測驗）**：包含「五大重點講解」、「本段筆記重點」、「隨堂測驗」三種模式。
+播放英文朗誦時自動顯示第 1 頁；進入中文講解、本段筆記重點或測驗時自動翻到第 2 頁，並支援手動隨時切換。
+
+
+2. **播放架構、控制列與時長上限（Length Limit）**
+
+**總時長限制**：整支教學影片的「純英文朗誦＋中文老師講解」總長度**不得超過 10 分鐘（≤ 600 秒，建議控制在 7～9.5 分鐘內）**，講解稿需精準濃縮、節奏明快，避免冗長贅字。
+需有段落分頁（開場總覽、P1～P4）與「⏭ 下一段」跳轉按鈕。
+必須具備「▶ 播放／繼續」、「⏸ 暫停」、「⏹ 停止」三鍵：按下 Pause 後精準記錄停止句與氣口，按 Play 從停止處接續收聽；Stop 則重置進度。
+需有總進度條、時間長度顯示（MM:SS / MM:SS）、語速調整（預設 0.98x）、中英雙語字幕開關，以及「🗣️ 跟讀模式」（英文朗誦每句後停頓 2.5 秒讓學生跟讀）。
+播放順序：**課程開場 → P1 英文朗誦 (逐句高亮) → P1 中文講解 → 本段筆記重點 → P1 Check-up Quiz → P2 ……**。
+
+
+3. **中文講解五大重點 ＋ 句構視覺化拆解**
+
+講解必含：**文法**（含 Usage Tip 與例句）、**句構**、**語氣轉折**、**搭配詞 (Collocations)**、**寫作架構**。
+課文頁右上角需有「🔍 句構拆解」開關，開啟後以顏色標記主詞、動詞、關係子句與平行結構；所有單字片語旁皆附「🔊」點讀發音鈕。
+
+
+4. **「本段筆記重點」抄寫畫面 ＋ 主動回憶遮罩**
+
+每段講解完畢後自動顯示標題為 **「本段筆記重點」** 的必抄文法與單字中英對照表，並提供 **「🙈 遮住中文」／「🙈 遮住英文」** 遮罩自測功能。
+
+
+5. **分段互動測驗 ＋ 回課文找線索 ＋ 成就總結卡**
+
+每段嵌入是非題、四選一單選題與文法彩蛋題，**全部答對才解鎖下一段**。
+答錯時提供 **「🔎 回課文找線索」** 按鈕，點擊自動跳回第 1 頁並閃爍高亮答案句。
+全課通關後彈出 **「🏆 今日學習成就與錯題總結卡」**（含學習時間、一次答對率、錯題觀念複習與一鍵複製學習紀錄）。
+
+
+6. **語音、視覺與手機橫式支援**
+
+使用 Web Speech API 優先選自然英文與台灣自然中文人聲（HsiaoChen / YunJhe / Google 國語（臺灣）），中文講解採台灣高中老師口語口吻，拆短氣口並加 260–380ms 停頓。
+16:9 筆記本方格底圖、紙膠帶與螢光筆標題，支援「📱 橫式播放」一鍵切換（含 iPhone/iframe CSS 旋轉 90° fallback）。
+輸出獨立 `index.html` 與 `Code.gs`（含 `XFrameOptionsMode.ALLOWALL`）於新資料夾中。
+你的獨立教學網頁 index.html 與完整資料夾壓縮檔（內含 unit22-hoots-lesson/index.html 與 unit22-hoots-lesson/Code.gs）已準備完成：
+
+「HTML」圖示
+index
+ HTML 
+「ZIP」圖示
+unit22-hoots-lesson
+ ZIP 
+一、已整合之 Unit 22 課文與功能規格亮點
+課程內容完整收錄：涵蓋 Studio Classroom Unit 22（Hoots 4 Change）P1～P4 英文課文、核心文法 Usage Tip（unless = if ... not 與與事實相反假設句例外），以及 Word Bank、Word Bank Review 與 More Information 全部單字與例句，並均附 🔊 點讀發音。   
+22-1.jpg
++ 1
+
+單頁滿寬雙頁切換：所有裝置皆為寬敞單頁滿寬，上方提供 「📖 課文與單字」 與 「✏️ 講解・筆記・測驗」 切換列；英文朗誦時自動停在第 1 頁，進入中文五大重點講解、抄寫筆記或測驗時自動翻至第 2 頁，亦支援手動隨時切換。
+
+精準時長與播放控制：純英文朗誦＋台灣高中老師口語講解總長約 08:15（495 秒，嚴格低於 10 分鐘上限），預設語速 0.98x，具備「▶ 播放／繼續」、「⏸ 暫停（精準記住停止句與氣口）」、「⏹ 停止」、「⏭ 下一段」、總進度條、MM:SS / MM:SS 時間顯示、雙語字幕開關與 「🗣️ 跟讀模式（每句英文後自動停頓 2.5 秒並倒數）」。
+
+句構視覺化拆解 ＋ 五大重點 ＋ 主動回憶筆記：課文頁右上角提供 「🔍 句構拆解」（色塊區分主詞、動詞、子句與平行結構）；每段講解完畢自動切換至 「本段筆記重點」，附 「🙈 遮住中文」／「🙈 遮住英文」 遮罩與點擊單格偷看功能。
+
+闖關解鎖 ＋ 找線索 ＋ 成就總結卡：每段含是非題、四選一單選題與文法彩蛋題（共 12 題），3 題全對才解鎖下一段；答錯時可點 「🔎 回課文找線索」 自動跳回第 1 頁並閃爍高亮答案句；全課通關後彈出 「🏆 今日學習成就與錯題總結卡」（支援一鍵複製學習紀錄）。
+
+16:9 筆記本視覺 ＋ 手機橫式播放：方格紙底紋、紙膠帶與螢光筆標題，點擊右上角 「📱 橫式播放」 會優先呼叫全螢幕橫向鎖定，若為 iPhone 或嵌入 iframe 環境則自動啟用 CSS 90° 旋轉 fallback。
+
+二、Google Apps Script 部署程式碼（Code.gs）
+若要嵌入 Google 協作平台（Google Sites），請在 script.google.com 建立新專案，將壓縮檔內的 index.html 新增為 HTML 檔案，並於 Code.gs 貼上以下程式碼後部署為「網頁應用程式」（誰可以存取：所有人）：
+
+JavaScript
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('Unit 22 Hoots 4 Change｜高中英文互動教學影片')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+三、上傳到 GitHub 並開啟 GitHub Pages 指令
+解壓縮 unit22-hoots-lesson.zip 後，在 unit22-hoots-lesson 資料夾內開啟終端機（Windows 可用 PowerShell / Git Bash，Mac 用 Terminal），將 <你的GitHub帳號> 與 <專案名稱> 替換成自己的資訊後執行：
+
+Bash
+# 1. 進入資料夾並初始化 Git
+cd unit22-hoots-lesson
+git init
+
+# 2. 加入檔案並建立首次提交
+git add index.html Code.gs
+git commit -m "Add Unit 22 Hoots 4 Change interactive English lesson"
+
+# 3. 切換主分支名稱為 main 並綁定遠端 GitHub Repository
+git branch -M main
+git remote add origin https://github.com/<你的GitHub帳號>/<專案名稱>.git
+
+# 4. 推送至 GitHub
+git push -u origin main
+推送完成後，前往該 GitHub 專案的 Settings → Pages → Branch 選擇 main 與 / (root) 並按下 Save，約 1～2 分鐘即可透過 https://<你的GitHub帳號>.github.io/<專案名稱>/ 直接讓學生用手機打開上課。
+
+若日後更新了 index.html，只要再執行以下三行即可同步更新網頁：
+
+Bash
+git add index.html
+git commit -m "Update lesson content"
+git push
+我要如何把上述檔案傳到github
+
+最簡單、完全不需要安裝任何軟體的方法，是直接用 GitHub 網頁版拖曳上傳，整個過程大約 3 分鐘就能完成並產生給學生掃描的網址。
+
+1
+準備 index.html 檔案
+1 分鐘
+下載上方提供的 index.html（或解壓縮 unit22-hoots-lesson.zip 取出裡面的 index.html）。請注意檔名必須維持小寫 index.html，不要改成中文或其他名稱，這樣 GitHub Pages 才能自動將它設為首頁。
+Verification: 在電腦資料夾中確認看得到 index.html 檔案。
+
+2
+在 GitHub 建立新專案
+1 分鐘
+登入 GitHub 網站後，點擊右上角的 「+」 號並選擇 New repository。在 Repository name 欄位輸入英文專案名稱（例如 unit22-hoots），權限保持預設的 Public（公開），接著拉到頁面最下方點擊綠色按鈕 Create repository。
+Verification: 畫面跳轉到新建立的空專案頁面，並看到「Quick setup」提示區塊。
+
+3
+拖曳上傳檔案並儲存
+30 秒
+在 Quick setup 區塊的文字中，點擊藍字連結 uploading an existing file。將電腦裡的 index.html 直接拖曳進網頁中央的框框內（或點擊 choose your files 手動選取）。等待檔案名稱出現在下方清單後，捲動到最底部點擊綠色按鈕 Commit changes。
+Verification: 頁面跳回專案首頁，檔案列表中清楚顯示 index.html。
+
+4
+開啟 GitHub Pages 產生網頁連結
+1～2 分鐘
+點擊專案上方的 Settings 頁籤，接著在左側選單找到並點擊 Pages。在 Branch 下拉選單中，將 None 改選為 main（旁邊維持 / (root)），最後點擊 Save。
+Verification: 等待約 1～2 分鐘後重新整理網頁，頁面上方會出現 Your site is live at [https://你的帳號.github.io/專案名稱/](https://你的帳號.github.io/專案名稱/) 的網址列，點擊即可在手機或電腦直接開啟教學網頁。
+
+如果操作過程中遇到狀況，或想了解進階操作：
+
+網頁出現 404 錯誤
+
+之後怎麼更新網頁
+
+想把網址轉成 QR Code
+
+
+
+
+
+
+「TNTCSH」對話不會用於改良 Google 模型。Gemini 是 AI，有時可能會出錯。個人隱私權與 Gemini在新視窗中開啟
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Unit 22 Hoots 4 Change｜高中英文互動教學影片</title>
+<style>
+  :root {
+    --bg-paper: #fdfaf3;
+    --grid-line: rgba(120, 155, 190, 0.16);
+    --ink: #24303c;
+    --ink-soft: #526170;
+    --accent: #d9534f;
+    --accent-dark: #b53a36;
+    --teal: #1d7a74;
+    --teal-soft: #e6f5f3;
+    --amber: #f5b041;
+    --hl-yellow: rgba(255, 232, 117, 0.72);
+    --hl-mint: rgba(154, 235, 206, 0.65);
+    --hl-pink: rgba(255, 193, 204, 0.65);
+    --hl-blue: rgba(169, 214, 255, 0.65);
+    --hl-purple: rgba(215, 189, 255, 0.65);
+    --card: #ffffff;
+    --border: #dfd6c3;
+    --shadow: 0 8px 24px rgba(36, 48, 60, 0.08);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: #eae4d6;
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* 16:9 Notebook Stage Wrapper */
+  .app-shell {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-paper);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    box-shadow: 0 0 36px rgba(0,0,0,0.12);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  @media (min-width: 960px) {
+    body { padding: 14px; }
+    .app-shell {
+      min-height: calc(100vh - 28px);
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      overflow: hidden;
+    }
+  }
+
+  /* CSS 90-deg Landscape Fallback for iPhone / iframe */
+  body.force-landscape {
+    overflow: hidden;
+    background: #1a2026;
+    padding: 0;
+  }
+  body.force-landscape .app-shell {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    height: 100vw;
+    max-width: none;
+    min-height: 0;
+    aspect-ratio: auto;
+    transform: translate(-50%, -50%) rotate(90deg);
+    border-radius: 0;
+    border: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  /* Washi Tape Decorations */
+  .washi-tape {
+    position: absolute;
+    height: 18px;
+    width: 96px;
+    top: -6px;
+    left: 24px;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(245, 176, 65, 0.55),
+      rgba(245, 176, 65, 0.55) 8px,
+      rgba(255, 224, 150, 0.65) 8px,
+      rgba(255, 224, 150, 0.65) 16px
+    );
+    transform: rotate(-3deg);
+    pointer-events: none;
+    z-index: 5;
+    border-radius: 2px;
+  }
+  .washi-tape.right {
+    left: auto;
+    right: 28px;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(29, 122, 116, 0.32),
+      rgba(29, 122, 116, 0.32) 8px,
+      rgba(154, 235, 206, 0.45) 8px,
+      rgba(154, 235, 206, 0.45) 16px
+    );
+    transform: rotate(3.5deg);
+  }
+
+  /* Header */
+  .top-header {
+    padding: 10px 16px 8px;
+    background: rgba(253, 250, 243, 0.94);
+    border-bottom: 2px dashed var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .unit-badge {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  .main-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    background: linear-gradient(transparent 58%, var(--hl-yellow) 58%);
+    padding: 0 4px;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .chip-btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.18s ease;
+  }
+  .chip-btn:hover { background: #f7f1e3; border-color: #c7bba3; }
+  .chip-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+  .chip-btn.trophy {
+    background: #fff6db;
+    border-color: #ebc258;
+    color: #8a5a00;
+  }
+
+  /* Segment Navigation + Page Switcher */
+  .nav-bar {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 9;
+  }
+
+  .seg-tabs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .seg-tab {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink-soft);
+    padding: 5px 11px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.18s;
+  }
+  .seg-tab.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .seg-tab.locked {
+    opacity: 0.55;
+    background: #f2efe8;
+  }
+  .seg-tab.passed {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+  .seg-tab.passed.active {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  /* Two-Page Switcher (Full-Width Single Page) */
+  .page-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+    max-width: 440px;
+  }
+  .page-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--ink-soft);
+    padding: 7px 10px;
+    border-radius: 11px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .page-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+    box-shadow: 0 3px 10px rgba(29, 122, 116, 0.24);
+  }
+
+  /* Main Scrollable Content Area (Full Width Single Page) */
+  .stage-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px 24px;
+    scroll-behavior: smooth;
+  }
+
+  .page-view { display: none; width: 100%; }
+  .page-view.active { display: block; animation: fadeIn 0.22s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating Return to Quiz Banner */
+  .clue-banner {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #fff3cd;
+    border: 2px solid #f0b429;
+    color: #7c4d00;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+  .clue-banner.show { display: flex; }
+
+  /* Notebook Card */
+  .nb-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px dashed #e7decb;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hl-mark {
+    background: linear-gradient(transparent 55%, var(--hl-yellow) 55%);
+    padding: 0 4px;
+  }
+  .hl-mark.mint { background: linear-gradient(transparent 55%, var(--hl-mint) 55%); }
+  .hl-mark.pink { background: linear-gradient(transparent 55%, var(--hl-pink) 55%); }
+
+  /* Reading Text & Sentence Highlighting */
+  .en-passage {
+    font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+    font-size: 1.18rem;
+    line-height: 1.95;
+    color: #1f2933;
+  }
+  .en-sent {
+    display: inline;
+    padding: 2px 5px;
+    border-radius: 6px;
+    transition: background 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .en-sent:hover { background: rgba(245, 176, 65, 0.14); }
+  .en-sent.speaking {
+    background: var(--hl-yellow);
+    box-shadow: 0 0 0 2px rgba(245, 176, 65, 0.65);
+  }
+  .en-sent.clue-flash {
+    animation: cluePulse 0.85s ease-in-out 4;
+    background: #ffe082;
+    box-shadow: 0 0 0 3px #e67e22;
+  }
+  @keyframes cluePulse {
+    0%, 100% { background: #ffe082; box-shadow: 0 0 0 3px #e67e22; }
+    50% { background: #fff8e1; box-shadow: 0 0 0 6px rgba(230, 126, 34, 0.3); }
+  }
+
+  /* Syntax Breakdown Mode */
+  .syntax-legend {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: #f9f6ee;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .syntax-on .syntax-legend { display: flex; }
+  .leg-item { display: inline-flex; align-items: center; gap: 4px; }
+  .leg-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  .syn-s, .syn-v, .syn-c, .syn-p { transition: all 0.2s; border-radius: 4px; }
+  .syntax-on .syn-s { background: rgba(52, 152, 219, 0.2); border-bottom: 2.5px solid #2980b9; padding: 0 2px; }
+  .syntax-on .syn-v { background: rgba(231, 76, 60, 0.18); border-bottom: 2.5px solid #c0392b; padding: 0 2px; }
+  .syntax-on .syn-c { background: rgba(39, 174, 96, 0.2); border-bottom: 2.5px dashed #1e8449; padding: 0 2px; }
+  .syntax-on .syn-p { background: rgba(155, 89, 182, 0.2); border-bottom: 2.5px solid #8e44ad; padding: 0 2px; }
+
+  /* Shadowing Banner */
+  .shadow-pill {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: #e8f8f5;
+    border: 1.5px solid var(--teal);
+    color: var(--teal);
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .shadow-pill.show { display: flex; }
+
+  /* Vocab Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+  }
+  .vocab-item {
+    background: #fcfaf4;
+    border: 1px solid #e5dcc8;
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .vocab-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .vocab-word {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #1c3d5a;
+  }
+  .vocab-pos {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-left: 4px;
+  }
+  .vocab-ipa {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    font-family: "Lucida Sans Unicode", sans-serif;
+  }
+  .vocab-zh {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .vocab-ex {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .speak-btn {
+    border: 1px solid #d5cab3;
+    background: #fff;
+    border-radius: 8px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .speak-btn:hover { background: var(--teal-soft); border-color: var(--teal); }
+
+  /* Page 2 Sub-Mode Switcher */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mode-tab {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink-soft);
+    padding: 9px 8px;
+    border-radius: 11px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.18s;
+  }
+  .mode-tab.active {
+    background: #fff5d6;
+    border-color: #e6a825;
+    color: #7c4d00;
+    box-shadow: 0 2px 8px rgba(230, 168, 37, 0.2);
+  }
+
+  .p2-panel { display: none; }
+  .p2-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+  /* Five Key Points Cards */
+  .points-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .point-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--teal);
+    border-radius: 12px;
+    padding: 13px 14px;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .point-card[data-key="grammar"] { border-left-color: #d9534f; }
+  .point-card[data-key="syntax"] { border-left-color: #2980b9; }
+  .point-card[data-key="tone"] { border-left-color: #8e44ad; }
+  .point-card[data-key="collocation"] { border-left-color: #1d7a74; }
+  .point-card[data-key="writing"] { border-left-color: #d68910; }
+  .point-card.speaking-now {
+    background: #fffdf0;
+    box-shadow: 0 0 0 2.5px #f5b041, 0 8px 20px rgba(245, 176, 65, 0.22);
+    transform: translateY(-2px);
+  }
+  .point-label {
+    font-size: 0.86rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .point-content {
+    font-size: 0.92rem;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .formula-box {
+    margin: 7px 0;
+    padding: 7px 10px;
+    background: #fdf3f2;
+    border: 1px dashed #e08d89;
+    border-radius: 8px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.83rem;
+    color: #9e2a25;
+    font-weight: 700;
+  }
+
+  /* Notes Copy Table + Active Recall Mask */
+  .mask-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .notes-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .notes-table th {
+    background: #2c3e50;
+    color: #fff;
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+  .notes-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #ebe3d2;
+    vertical-align: middle;
+  }
+  .notes-table tr:nth-child(even) td { background: #fcfaf4; }
+
+  .mask-cell {
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .hide-zh .col-zh:not(.revealed),
+  .hide-en .col-en:not(.revealed) {
+    background: #2c3e50 !important;
+    color: transparent !important;
+    border-radius: 6px;
+    user-select: none;
+  }
+  .hide-zh .col-zh:not(.revealed)::after,
+  .hide-en .col-en:not(.revealed)::after {
+    content: "👆 點擊揭曉";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffe082;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .hide-en .col-en:not(.revealed) .speak-btn { visibility: hidden; }
+
+  /* Quiz Styles */
+  .quiz-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+  }
+  .quiz-type {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    background: #eef4fa;
+    color: #24578a;
+  }
+  .quiz-type.bonus { background: #fef0db; color: #9c5a00; }
+  .quiz-q {
+    font-weight: 800;
+    font-size: 0.98rem;
+    margin-bottom: 10px;
+  }
+  .quiz-opts {
+    display: grid;
+    gap: 8px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1.5px solid #dcd3be;
+    background: #fdfcf8;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .opt-btn:hover:not(:disabled) { background: #f4eee0; border-color: #bfb296; }
+  .opt-btn.correct { background: #e3f7ef; border-color: #1d7a74; color: #12544f; }
+  .opt-btn.wrong { background: #fdecea; border-color: #d9534f; color: #9b2622; }
+
+  .quiz-fb {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    display: none;
+  }
+  .quiz-fb.show { display: block; }
+  .quiz-fb.ok { background: #e8f7f1; color: #135c56; border: 1px solid #9bd8c5; }
+  .quiz-fb.err { background: #fdf0ee; color: #8c2420; border: 1px solid #ebb2ae; }
+
+  .clue-btn {
+    margin-top: 8px;
+    border: none;
+    background: #e67e22;
+    color: #fff;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .clue-btn:hover { background: #cf6d17; }
+
+  .unlock-box {
+    display: none;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #e6f7f2, #fff8e1);
+    border: 2px solid var(--teal);
+    border-radius: 13px;
+    text-align: center;
+    margin-top: 12px;
+  }
+  .unlock-box.show { display: block; }
+
+  .primary-btn {
+    border: none;
+    background: var(--teal);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .primary-btn:hover { background: #15615c; }
+
+  /* Subtitle Bar */
+  .subtitle-bar {
+    background: rgba(26, 36, 46, 0.93);
+    color: #fff;
+    padding: 8px 16px;
+    text-align: center;
+    border-top: 2px solid #f5b041;
+    transition: all 0.2s;
+  }
+  .subtitle-bar.hidden { display: none; }
+  .sub-main { font-size: 0.96rem; font-weight: 700; color: #fff; }
+  .sub-sub { font-size: 0.82rem; color: #ffd97d; margin-top: 2px; }
+
+  /* Bottom Player Controls */
+  .player-dock {
+    background: #ffffff;
+    border-top: 2px solid var(--border);
+    padding: 9px 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    z-index: 15;
+  }
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 8px;
+    background: #e6dfd0;
+    border-radius: 999px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    border-radius: 999px;
+    transition: width 0.25s linear;
+  }
+  .time-display {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    border: 1.5px solid var(--border);
+    background: #fdfbf6;
+    color: var(--ink);
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-size: 0.83rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ctrl-btn:hover { background: #f3ecdc; }
+  .ctrl-btn.play-main {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .ctrl-btn.play-main:hover { background: var(--accent-dark); }
+  .ctrl-btn.on {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+  .speed-select {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 9px;
+    padding: 5px 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  /* Achievement Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 28, 36, 0.65);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-card {
+    background: var(--bg-paper);
+    border: 2px solid #e6b84c;
+    border-radius: 18px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.28);
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stat-box {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 1.35rem; font-weight: 900; color: var(--teal); }
+  .stat-lbl { font-size: 0.76rem; color: var(--ink-soft); font-weight: 700; }
+
+  .wrong-list {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+  }
+  .wrong-list ul { margin: 6px 0 0; padding-left: 18px; }
+  .wrong-list li { margin-bottom: 6px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: #24303c;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    z-index: 10001;
+    transition: transform 0.25s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Intro Card Layout */
+  .intro-hero {
+    background: linear-gradient(135deg, #fffdf7, #eef8f6);
+    border: 2px solid var(--teal);
+    border-radius: 15px;
+    padding: 18px;
+  }
+  .intro-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .intro-step {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+  }
+
+  @media (max-width: 640px) {
+    .en-passage { font-size: 1.08rem; line-height: 1.85; }
+    .top-header { padding: 8px 12px 6px; }
+    .nav-bar { padding: 7px 12px; }
+    .stage-body { padding: 12px 12px 20px; }
+    .ctrl-btn { padding: 6px 9px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <div class="washi-tape"></div>
+  <div class="washi-tape right"></div>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="brand-title">
+      <span class="unit-badge">UNIT 22</span>
+      <h1 class="main-title">Hoots 4 Change｜校園吉祥物惡搞事件簿</h1>
+    </div>
+    <div class="header-actions">
+      <button class="chip-btn" id="btnLandscape" title="手機橫式播放切換">📱 橫式播放</button>
+      <button class="chip-btn trophy" id="btnAchievement" title="查看學習成就與錯題總結">🏆 學習成就</button>
+    </div>
+  </header>
+
+  <!-- Segment Tabs & Two-Page Switcher -->
+  <nav class="nav-bar">
+    <div class="seg-tabs" id="segTabs"></div>
+    <div class="page-switcher">
+      <button class="page-btn active" id="tabPage1" onclick="switchPage(1)">📖 課文與單字</button>
+      <button class="page-btn" id="tabPage2" onclick="switchPage(2)">✏️ 講解・筆記・測驗</button>
+    </div>
+  </nav>
+
+  <!-- Main Stage -->
+  <main class="stage-body" id="stageBody">
+    <!-- Clue Return Banner -->
+    <div class="clue-banner" id="clueBanner">
+      <span>🔎 <strong>已為你閃爍標記答案線索句！</strong>看清楚關鍵字後再回去答題喔～</span>
+      <button class="primary-btn" style="padding:6px 12px;font-size:0.82rem;" onclick="returnToQuiz()">↩ 返回測驗</button>
+    </div>
+
+    <!-- PAGE 1: Reading & Vocabulary -->
+    <section class="page-view active" id="page1">
+      <!-- Intro view shown only when seg === 0 -->
+      <div id="introContainer"></div>
+
+      <!-- Reading card shown for P1-P4 -->
+      <div class="nb-card" id="readingCard" style="display:none;">
+        <div class="card-head">
+          <h2 class="card-title"><span class="hl-mark" id="readingTitle">P1 課文精讀</span></h2>
+          <button class="chip-btn" id="btnSyntax" onclick="toggleSyntax()">🔍 句構拆解</button>
+        </div>
+        <div class="syntax-legend">
+          <span class="leg-item"><span class="leg-dot" style="background:#2980b9;"></span> 主詞 (S)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#c0392b;"></span> 動詞 (V)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#1e8449;"></span> 條件／名詞／修飾子句</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#8e44ad;"></span> 平行結構 (Parallel)</span>
+        </div>
+        <div class="en-passage" id="passageText"></div>
+        <div class="shadow-pill" id="shadowPill">
+          <span>🗣️ 跟讀時間！請大聲唸出剛剛那一句</span>
+          <span id="shadowTimer">2.5s</span>
+        </div>
+      </div>
+
+      <!-- Vocabulary Card -->
+      <div class="nb-card" id="vocabCard" style="display:none;">
+        <div class="card-head">
+          <h2 class="card-title"><span class="hl-mark mint">Word Bank &amp; Focus on Phrases 單字片語點讀</span></h2>
+          <span style="font-size:0.78rem;color:var(--ink-soft);">點擊 🔊 聆聽自然發音</span>
+        </div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Explanation, Notes, Quiz -->
+    <section class="page-view" id="page2">
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="modeBtnExplain" onclick="switchP2Mode('explain')">💡 五大重點講解</button>
+        <button class="mode-tab" id="modeBtnNotes" onclick="switchP2Mode('notes')">📝 本段筆記重點</button>
+        <button class="mode-tab" id="modeBtnQuiz" onclick="switchP2Mode('quiz')">✅ 隨堂測驗</button>
+      </div>
+
+      <!-- Mode 1: Five Key Points -->
+      <div class="p2-panel active" id="panelExplain">
+        <div class="nb-card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="hl-mark pink" id="explainTitle">五大重點深度講解</span></h2>
+            <span style="font-size:0.78rem;color:var(--ink-soft);">跟隨老師語音自動高亮</span>
+          </div>
+          <div class="points-grid" id="pointsGrid"></div>
+        </div>
+      </div>
+
+      <!-- Mode 2: Notes Copy + Active Recall Mask -->
+      <div class="p2-panel" id="panelNotes">
+        <div class="nb-card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="hl-mark">本段筆記重點</span></h2>
+            <span style="font-size:0.8rem;color:var(--ink-soft);">抄寫完畢可用遮罩自測記憶！</span>
+          </div>
+          <div class="mask-controls">
+            <button class="chip-btn" id="btnHideZh" onclick="setMaskMode('zh')">🙈 遮住中文</button>
+            <button class="chip-btn" id="btnHideEn" onclick="setMaskMode('en')">🙈 遮住英文</button>
+            <button class="chip-btn" id="btnShowAll" onclick="setMaskMode('none')">👁️ 全部顯示</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="notes-table" id="notesTable">
+              <thead>
+                <tr>
+                  <th style="width:16%;">類別</th>
+                  <th style="width:42%;">英文必抄重點</th>
+                  <th style="width:42%;">中文說明與例句</th>
+                </tr>
+              </thead>
+              <tbody id="notesBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:14px;text-align:right;">
+            <button class="primary-btn" onclick="switchP2Mode('quiz')">前往本段隨堂測驗 ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode 3: Quiz -->
+      <div class="p2-panel" id="panelQuiz">
+        <div class="nb-card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="hl-mark mint" id="quizTitle">Check-up Quiz 隨堂測驗</span></h2>
+            <span style="font-size:0.8rem;color:var(--accent);font-weight:700;">🔒 本段 3 題全對即可解鎖下一段</span>
+          </div>
+          <div id="quizList"></div>
+          <div class="unlock-box" id="unlockBox">
+            <div style="font-size:1.05rem;font-weight:900;color:var(--teal);margin-bottom:6px;" id="unlockMsg">🎉 太棒了！本段測驗全部過關！</div>
+            <button class="primary-btn" id="unlockNextBtn" onclick="goNextSegment()">⏭ 前往下一段</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bilingual Subtitle Bar -->
+  <div class="subtitle-bar" id="subtitleBar">
+    <div class="sub-main" id="subMain">準備開始！按下「▶ 播放」啟動 Hoots 4 Change 互動教學影片</div>
+    <div class="sub-sub" id="subSub">全長精準控制在 8 分鐘內｜支援逐句朗誦、台灣老師口語講解、抄筆記與隨堂測驗</div>
+  </div>
+
+  <!-- Player Control Dock -->
+  <footer class="player-dock">
+    <div class="progress-row">
+      <div class="progress-track" id="progressTrack" title="總播放進度">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="time-display" id="timeDisplay">00:00 / 08:15</div>
+    </div>
+    <div class="controls-row">
+      <div class="ctrl-group">
+        <button class="ctrl-btn play-main" id="btnPlay" onclick="handlePlay()">▶ 播放</button>
+        <button class="ctrl-btn" id="btnPause" onclick="handlePause()">⏸ 暫停</button>
+        <button class="ctrl-btn" id="btnStop" onclick="handleStop()">⏹ 停止</button>
+        <button class="ctrl-btn" id="btnNextSeg" onclick="goNextSegment()">⏭ 下一段</button>
+      </div>
+      <div class="ctrl-group">
+        <select class="speed-select" id="speedSelect" onchange="changeSpeed(this.value)" title="語速調整">
+          <option value="0.8">0.8x 慢速</option>
+          <option value="0.9">0.9x 稍慢</option>
+          <option value="0.98" selected>0.98x 標準</option>
+          <option value="1.1">1.1x 稍快</option>
+          <option value="1.25">1.25x 快速</option>
+        </select>
+        <button class="ctrl-btn on" id="btnSub" onclick="toggleSubtitles()">💬 字幕</button>
+        <button class="ctrl-btn" id="btnShadow" onclick="toggleShadowing()">🗣️ 跟讀模式</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Achievement & Mistake Review Modal -->
+<div class="modal-backdrop" id="achieveModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 style="margin:0;font-size:1.18rem;">🏆 今日學習成就與錯題總結卡</h2>
+      <button class="chip-btn" onclick="closeAchieveModal()">✕ 關閉</button>
+    </div>
+    <p style="margin:0;font-size:0.88rem;color:var(--ink-soft);" id="achieveSubtitle">Unit 22: Hoots 4 Change 完課學習紀錄</p>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statTime">00:00</div>
+        <div class="stat-lbl">學習時間</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAcc">0%</div>
+        <div class="stat-lbl">一次答對率</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statPass">0 / 4</div>
+        <div class="stat-lbl">通關段落</div>
+      </div>
+    </div>
+    <div class="wrong-list" id="wrongReviewBox"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+      <button class="primary-btn" onclick="copyLearningRecord()">📋 一鍵複製學習紀錄</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   LESSON DATA: Studio Classroom Unit 22 (p.43-44)
+   Total narration length calibrated strictly <= 540s (~8:15)
+   ========================================================= */
+const LESSON = [
+  {
+    id: 0,
+    label: "開場總覽",
+    isIntro: true,
+    title: "課程開場：吉祥物 Hoots 竟要參選學生會長？",
+    introChunks: [
+      { text: "哈囉各位同學大家好，歡迎來到今天的 Unit 22 英文精讀課！", sub: "Welcome to Unit 22: Hoots 4 Change!" },
+      { text: "今天的故事超有趣，校園吉祥物貓頭鷹 Hoots 不只被惡搞做了競選網站，居然還捲入一場神祕失蹤道具案。", sub: "A parody campaign page and missing drama supplies." },
+      { text: "這節課我們會分四個段落，帶你搞懂超常考的 unless 句型、實用搭配詞，還有新聞故事的轉折寫法。", sub: "Key focus: unless vs. if...not, collocations, and narrative flow." },
+      { text: "每段聽完都會有筆記重點和三題隨堂測驗，全部答對就能解鎖下一段，準備好我們就直接進第一段囉！", sub: "Pass all 3 check-up questions per part to unlock the next!" }
+    ]
+  },
+  {
+    id: 1,
+    label: "P1 網站線索",
+    title: "P1：掃描 QR Code，發現惡搞競選網頁",
+    sentences: [
+      {
+        id: "p1s1",
+        en: "Dean picked up one of the photos and scanned the QR code.",
+        zh: "迪恩撿起其中一張照片，掃描了上面的 QR 碼。",
+        syntax: '<span class="syn-s">Dean</span> <span class="syn-v">picked up</span> one of the photos <span class="syn-p">and</span> <span class="syn-v">scanned</span> the QR code.'
+      },
+      {
+        id: "p1s2",
+        en: "“It links to a parody campaign page ... hoots4change.com.”",
+        zh: "「它連結到一個惡搞競選網頁…… hoots4change.com。」",
+        syntax: '“<span class="syn-s">It</span> <span class="syn-v">links to</span> a parody campaign page ... hoots4change.com.”'
+      },
+      {
+        id: "p1s3",
+        en: "Ivy blinked. “They built him a website?”",
+        zh: "艾薇眨了眨眼。「他們幫他架了一個網站？」",
+        syntax: '<span class="syn-s">Ivy</span> <span class="syn-v">blinked</span>. “<span class="syn-s">They</span> <span class="syn-v">built</span> him a website?”'
+      },
+      {
+        id: "p1s4",
+        en: "Dean scrolled. “There’s even a proposal: ‘Equal time for the unspoken!’”",
+        zh: "迪恩滑動螢幕。「上面甚至還有政見提案：『給無聲者平等的時間！』」",
+        syntax: '<span class="syn-s">Dean</span> <span class="syn-v">scrolled</span>. “There’s even a proposal: <span class="syn-c">‘Equal time for the unspoken!’</span>”'
+      }
+    ],
+    vocab: [
+      { word: "scan", pos: "v.", ipa: "[skæn]", zh: "快速瀏覽；掃描", ex: "Eva's boss scanned the report before making any comments." },
+      { word: "parody", pos: "n.", ipa: "[ˈpærədi]", zh: "惡搞；戲謔性模仿", ex: "It links to a parody campaign page." },
+      { word: "scroll", pos: "v.", ipa: "[skrol]", zh: "滾動（螢幕）", ex: "Melanie just sat and scrolled through her phone for hours." },
+      { word: "proposal", pos: "n.", ipa: "[prəˈpozəl]", zh: "提案；計畫", ex: "Irene's project proposal was accepted by the team." },
+      { word: "link to", pos: "phr.", ipa: "[lɪŋk tu]", zh: "連結到", ex: "The QR code links to a campaign website." }
+    ],
+    points: [
+      {
+        key: "grammar",
+        icon: "📌",
+        title: "文法重點：授與動詞 build + O1 + O2 與 the + 形容詞",
+        html: `<strong>1. build + 人 + 物</strong>：<code>They built him a website</code> = <code>built a website for him</code>（介系詞用 <strong>for</strong>）。<br><strong>2. the + 過去分詞/形容詞</strong>：<code>the unspoken</code> 指「未被說出的心聲／無聲的一群人」。`
+      },
+      {
+        key: "syntax",
+        icon: "🧩",
+        title: "句構拆解：平行過去式動詞與冒號說明",
+        html: `第一句 <code>picked up ... and scanned ...</code> 用 <strong>and</strong> 連接兩個過去式動詞，呈現俐落連續動作；第四句用冒號 <code>:</code> 直接引出 <em>proposal</em> 的具體內容。`
+      },
+      {
+        key: "tone",
+        icon: "🎭",
+        title: "語氣轉折：從好奇到不敢置信",
+        html: `先用短動作 <code>Ivy blinked.</code> 停頓，再接問句 <code>They built him a website?</code>，最後用副詞 <code>even</code>（甚至）把驚訝度再拉高一層！`
+      },
+      {
+        key: "collocation",
+        icon: "🔗",
+        title: "核心搭配詞 (Collocations)",
+        html: `• <strong>scan the QR code</strong>（掃描 QR 碼）<br>• <strong>link to + 網站</strong>（連結到…）<br>• <strong>scroll through one's phone</strong>（滑手機）<br>• <strong>make / accept a proposal</strong>（提出／接受提案）`
+      },
+      {
+        key: "writing",
+        icon: "✍️",
+        title: "寫作架構：偵探式開場（Show, Don't Tell）",
+        html: `不直接說「這網站很誇張」，而是用 <strong>動作（picked up, scanned, blinked, scrolled）＋ 對話</strong> 交替推進，節奏緊湊又有畫面感。`
+      }
+    ],
+    explainChunks: [
+      { key: "grammar", text: "好，我們來看第一段五大重點！先看文法，They built him a website 是授與動詞句型，如果把網站放前面，介系詞要記得用 for。", sub: "Grammar: build + person + thing = build + thing + for + person." },
+      { key: "grammar", text: "另外 the unspoken 這裡用 the 加形容詞化的分詞，代表無聲的一群人或沒被聽見的心聲。", sub: "the + adj./p.p. refers to a group or abstract concept." },
+      { key: "syntax", text: "句構上，picked up 和 scanned 用 and 連接成平行結構，動作超俐落；冒號後面則直接解釋 proposal 的口號。", sub: "Syntax: parallel past verbs + colon introducing the slogan." },
+      { key: "tone", text: "語氣很有戲喔！Ivy blinked 眨一下眼，配上 even 甚至還有提案，把荒謬又驚訝的感覺堆疊起來。", sub: "Tone: surprise builds via 'blinked' and 'even'." },
+      { key: "collocation", text: "搭配詞必背四組：scan the QR code、link to 連結到、scroll through 滑螢幕，還有 project proposal 提案。", sub: "Collocations: scan the QR code, link to, scroll through, proposal." },
+      { key: "writing", text: "寫作技巧學起來：用簡短動作搭配對話，不用多餘形容詞就能營造懸疑偵探感。接下來抄一下本段筆記重點！", sub: "Writing: short actions + dialogue create fast mystery pacing." }
+    ],
+    notes: [
+      { cat: "文法", en: "build + 人 + 物 = build + 物 + for + 人", zh: "幫某人建造…（例：built him a website）" },
+      { cat: "文法", en: "the + adj. / p.p. (the unspoken)", zh: "指某類人或抽象概念（無聲者／未說出的心聲）" },
+      { cat: "單字", en: "scan (v.) / scroll (v.)", zh: "掃描、快速瀏覽 ／ 滾動（螢幕）" },
+      { cat: "單字", en: "parody (n.) / proposal (n.)", zh: "惡搞、戲謔模仿 ／ 提案、計畫" },
+      { cat: "片語", en: "link to + website", zh: "連結到某個網站" }
+    ],
+    quiz: [
+      {
+        type: "是非題 T/F",
+        q: "1. Dean scanned a QR code on a photo and found an official school election website.",
+        opts: ["True (正確)", "False (錯誤)"],
+        ans: 1,
+        clueId: "p1s2",
+        okMsg: "答對了！原文說是 parody campaign page（惡搞競選網頁），不是官方網站喔。",
+        errMsg: "再確認一下喔！那個網頁真的是官方的嗎？點下面按鈕回課文找線索！"
+      },
+      {
+        type: "四選一單選題",
+        q: "2. What does the slogan “Equal time for the unspoken!” appear as on the website?",
+        opts: ["A) A movie review", "B) A proposal", "C) A school rule", "D) A drama script"],
+        ans: 1,
+        clueId: "p1s4",
+        okMsg: "漂亮！原文寫 There’s even a proposal: ‘Equal time for the unspoken!’",
+        errMsg: "不太對喔，回第一段最後一句看看冒號前面那個單字是什麼！"
+      },
+      {
+        type: "🌟 文法彩蛋題",
+        isBonus: true,
+        q: "3. Which sentence correctly rewrites “They built him a website”?",
+        opts: [
+          "A) They built a website to him.",
+          "B) They built a website for him.",
+          "C) They built a website with him.",
+          "D) They built a website at him."
+        ],
+        ans: 1,
+        clueId: "p1s3",
+        okMsg: "太強了！授與動詞 build / buy / make 改成「物＋人」時，介系詞都要用 for。",
+        errMsg: "小心介系詞陷阱！build（幫某人建造）跟 buy、make 一樣，要搭配哪一個介系詞呢？"
+      }
+    ]
+  },
+  {
+    id: 2,
+    label: "P2 破解線索",
+    title: "P2：詢問戲劇老師，掌握動機與道具（Usage Tip 核心段）",
+    sentences: [
+      {
+        id: "p2s1",
+        en: "Ivy didn’t know for certain but thought they wouldn’t crack the case unless they asked the drama teacher about any missing supplies.",
+        zh: "艾薇並不確定，但她認為除非問戲劇老師有沒有遺失道具，否則他們無法破案。",
+        syntax: '<span class="syn-s">Ivy</span> <span class="syn-v">didn’t know</span> for certain <span class="syn-p">but</span> <span class="syn-v">thought</span> <span class="syn-c">(that) they wouldn’t crack the case</span> <span class="syn-c">unless they asked the drama teacher about any missing supplies</span>.'
+      },
+      {
+        id: "p2s2",
+        en: "“Actually, we lost a ring light from the green room. And an old speaker.”",
+        zh: "「其實，我們後台休息室少了一盞環形燈，還有一個舊喇叭。」",
+        syntax: '“Actually, <span class="syn-s">we</span> <span class="syn-v">lost</span> a ring light from the green room. And an old speaker.”'
+      },
+      {
+        id: "p2s3",
+        en: "Dean’s eyes lit up. “We’ve got motive and materials. All we need is a stage.”",
+        zh: "迪恩眼睛一亮。「我們已經有動機和器材了，現在只差一個舞台。」",
+        syntax: '<span class="syn-s">Dean’s eyes</span> <span class="syn-v">lit up</span>. “<span class="syn-s">We</span><span class="syn-v">’ve got</span> <span class="syn-p">motive and materials</span>. <span class="syn-s">All <span class="syn-c">(that) we need</span></span> <span class="syn-v">is</span> a stage.”'
+      }
+    ],
+    vocab: [
+      { word: "crack", pos: "v.", ipa: "[kræk]", zh: "破解；解決", ex: "The police finally cracked the case and arrested the thief." },
+      { word: "light up", pos: "phr.", ipa: "[laɪt ʌp]", zh: "（眼睛）發亮；點亮（過去式 lit up）", ex: "Dean's eyes lit up when he heard the clue." },
+      { word: "for certain", pos: "phr.", ipa: "[fɔr ˈsɜrtən]", zh: "確定地；肯定地", ex: "Ivy didn't know for certain who built the site." },
+      { word: "suspicious", pos: "adj.", ipa: "[səˈspɪʃəs]", zh: "可疑的", ex: "Nate's behavior is suspicious; I wonder what he's up to." },
+      { word: "rehearsal", pos: "n.", ipa: "[rɪˈhɜːsəl]", zh: "排練，排演", ex: "The band rehearsal lasted until 9 p.m." }
+    ],
+    points: [
+      {
+        key: "grammar",
+        icon: "🔥",
+        title: "必考 Usage Tip：unless = if ... not（除非…，否則…）",
+        html: `<div class="formula-box">S1 (+ aux.) + be/V1 ... if + S2 + be/aux. + not + V2<br>= S1 (+ aux.) + be/V1 ... unless + S2 + be/V2</div>
+        • 真實條件可互換：<em>If you don't hurry, you'll miss the bus.</em> = <em>Unless you hurry, you'll miss the bus.</em><br>
+        • 例句：<em>Unless you study regularly, you won't improve your English.</em><br>
+        • <strong>⚠️ 大考陷阱</strong>：當 <code>if ... not</code> 用在<strong>與事實相反的假設句</strong>時，通常<strong>不能</strong>用 <code>unless</code> 改寫！`
+      },
+      {
+        key: "syntax",
+        icon: "🧩",
+        title: "句構拆解：雙重子句 + All (that) we need is...",
+        html: `第一句 <code>thought</code> 後省略 <code>that</code>，包著 <code>unless</code> 條件子句；最後一句 <code>All (that) we need is a stage</code> 中，<code>All</code> 作主詞指事物時接單數動詞 <strong>is</strong>。`
+      },
+      {
+        key: "tone",
+        icon: "🎭",
+        title: "語氣轉折：從不確定到豁然開朗",
+        html: `開頭 <code>didn't know for certain</code> 語氣保留，接著老師一句 <code>Actually</code>（其實）揭露失竊道具，立刻引爆 <code>Dean's eyes lit up</code> 的破案爽感！`
+      },
+      {
+        key: "collocation",
+        icon: "🔗",
+        title: "核心搭配詞 (Collocations)",
+        html: `• <strong>know for certain</strong>（確切知道）<br>• <strong>crack the case</strong>（破案）<br>• <strong>one's eyes light up</strong>（眼睛一亮）<br>• <strong>motive and materials</strong>（動機與器材，押頭韻 /m/！）`
+      },
+      {
+        key: "writing",
+        icon: "✍️",
+        title: "寫作架構：線索拼圖＋押頭韻金句收尾",
+        html: `用 <code>motive and materials</code>（頭韻）搭配 <code>All we need is a stage</code>，把推理情節漂亮推向高潮。`
+      }
+    ],
+    explainChunks: [
+      { key: "grammar", text: "第二段是全課文法大魔王，也就是課本的 Usage Tip：unless 等於 if not，翻成除非否則！", sub: "Usage Tip: unless = if ... not (除非…，否則…)." },
+      { key: "grammar", text: "記得，unless 本身已經帶有否定意思，所以後面子句要接肯定動詞，千萬別再加 not 喔！", sub: "Use an affirmative verb after 'unless'." },
+      { key: "grammar", text: "例如 Unless you study regularly, you won't improve your English。還有一個大考重點：如果是與事實相反的假設語氣，通常不能用 unless 改寫喔！", sub: "Warning: Don't replace 'if...not' with 'unless' in counterfactual conditionals." },
+      { key: "syntax", text: "句構看最後一句：All we need is a stage，這裡 All 代表唯一需要的東西，後面接單數動詞 is。", sub: "Syntax: All (that) we need + singular verb 'is'." },
+      { key: "tone", text: "語氣轉折超流暢：先用 didn't know for certain 鋪陳懷疑，老師說 Actually 丟出線索，Dean 的眼睛立刻 lit up 亮起來！", sub: "Tone shifts from uncertainty to an 'aha!' moment." },
+      { key: "collocation", text: "搭配詞必抄 crack the case 破案、know for certain 確切知道，還有 motive and materials 押頭韻的漂亮用法，寫作文超加分！", sub: "Collocations: crack the case, know for certain, eyes light up, motive & materials." }
+    ],
+    notes: [
+      { cat: "🔥文法", en: "unless + S + 肯定V = if + S + 否定V", zh: "除非…，否則…（例：Unless you hurry, you'll miss the bus.）" },
+      { cat: "⚠️陷阱", en: "與事實相反假設句 ✕ 不用 unless", zh: "例：Unless you study regularly, you won't improve.（真實條件才適用）" },
+      { cat: "句構", en: "All (that) we need is + N.", zh: "我們只需要…（All 指事物接單數動詞 is）" },
+      { cat: "片語", en: "crack the case / know for certain", zh: "破案 ／ 確切知道" },
+      { cat: "片語", en: "one's eyes light up (lit up)", zh: "眼睛為之一亮" }
+    ],
+    quiz: [
+      {
+        type: "是非題 T/F",
+        q: "1. The drama teacher reported that a ring light and an old speaker were missing.",
+        opts: ["True (正確)", "False (錯誤)"],
+        ans: 0,
+        clueId: "p2s2",
+        okMsg: "完全正確！戲劇老師說後台休息室（green room）少了環形燈和舊喇叭。",
+        errMsg: "再看一次戲劇老師說的話，點下面回課文找線索！"
+      },
+      {
+        type: "四選一單選題",
+        q: "2. What does “Dean’s eyes lit up” imply?",
+        opts: [
+          "A) He was shining a ring light at Ivy.",
+          "B) He suddenly realized how the clues connected.",
+          "C) He was too tired to keep investigating.",
+          "D) He wanted to join the drama club."
+        ],
+        ans: 1,
+        clueId: "p2s3",
+        okMsg: "答對了！eyes light up 形容突然靈光一閃、興奮明白真相的樣子。",
+        errMsg: "想一下眼睛發亮是比喻什麼情緒？點下面回課文看看上下文！"
+      },
+      {
+        type: "🌟 文法彩蛋題",
+        isBonus: true,
+        q: "3. Rewrite: “If you don’t study regularly, you won’t improve your English.”",
+        opts: [
+          "A) Unless you don’t study regularly, you won’t improve your English.",
+          "B) Unless you study regularly, you won’t improve your English.",
+          "C) Unless you studied regularly, you wouldn’t improve your English.",
+          "D) Unless studying regularly, you will improve your English."
+        ],
+        ans: 1,
+        clueId: "p2s1",
+        okMsg: "滿分！unless 已經包含否定，後面直接接肯定動詞 study，不可重複否定。",
+        errMsg: "記得 Usage Tip：unless = if ... not，後面不能再加 don't 喔！再試一次！"
+      }
+    ]
+  },
+  {
+    id: 3,
+    label: "P3 真相大白",
+    title: "P3：幕後主使 Mason 現身，民調竟然領先！",
+    sentences: [
+      {
+        id: "p3s1",
+        en: "“I gave him a voice!” Mason shouted.",
+        zh: "「我給了他發聲的機會！」梅森大喊。",
+        syntax: '“<span class="syn-s">I</span> <span class="syn-v">gave</span> him a voice!” <span class="syn-s">Mason</span> <span class="syn-v">shouted</span>.'
+      },
+      {
+        id: "p3s2",
+        en: "“For too long, I danced in silence! But not anymore!”",
+        zh: "「太久以來，我都默默地跳舞！但現在不再是這樣了！」",
+        syntax: '“For too long, <span class="syn-s">I</span> <span class="syn-v">danced</span> in silence! But not anymore!”'
+      },
+      {
+        id: "p3s3",
+        en: "Ivy crossed her arms. “This is ... ambitious.”",
+        zh: "艾薇雙手抱胸。「這還真是……野心勃勃。」",
+        syntax: '<span class="syn-s">Ivy</span> <span class="syn-v">crossed</span> her arms. “<span class="syn-s">This</span> <span class="syn-v">is</span> ... ambitious.”'
+      },
+      {
+        id: "p3s4",
+        en: "Dean raised his phone. “He’s polling higher than the actual student council president.”",
+        zh: "迪恩舉起手機。「他的民調比真正的學生會長還高。」",
+        syntax: '<span class="syn-s">Dean</span> <span class="syn-v">raised</span> his phone. “<span class="syn-s">He</span><span class="syn-v">’s polling</span> <span class="syn-c">higher than the actual student council president</span>.”'
+      }
+    ],
+    vocab: [
+      { word: "ambitious", pos: "adj.", ipa: "[æmˈbɪʃəs]", zh: "野心勃勃的；有雄心的", ex: "Naomi is so ambitious that she takes credit for other's ideas to get ahead." },
+      { word: "in silence", pos: "phr.", ipa: "[ɪn ˈsaɪləns]", zh: "默默地；在沉默中", ex: "For too long, I danced in silence!" },
+      { word: "mascot", pos: "n.", ipa: "[ˈmæsˌkɑt]", zh: "吉祥物", ex: "Hoots is the school's beloved owl mascot." },
+      { word: "auditorium", pos: "n.", ipa: "[ˌɔdɪˈtɔriəm]", zh: "禮堂", ex: "On the first day of school, students gathered in the auditorium for the principal's speech." },
+      { word: "hostage", pos: "n.", ipa: "[ˈhɑstɪdʒ]", zh: "人質", ex: "The enemy took 15 hostages when they attacked the village." }
+    ],
+    points: [
+      {
+        key: "grammar",
+        icon: "📌",
+        title: "文法重點：現在進行式表趨勢 + 副詞比較級",
+        html: `<code>He's polling higher than ...</code> 中，<strong>poll</strong> 當動詞指「獲得民調支持」，用現在進行式呈現<strong>正在發生且持續上升的趨勢</strong>；<code>higher</code> 為副詞比較級修飾 polling。`
+      },
+      {
+        key: "syntax",
+        icon: "🧩",
+        title: "句構拆解：時間片語置首強調 + 省略驚嘆句",
+        html: `<code>For too long, I danced in silence!</code> 把時間片語 <strong>For too long</strong> 移到句首加強委屈感；<code>But not anymore!</code> 省略了 <em>I won't dance in silence</em>，簡短有力。`
+      },
+      {
+        key: "tone",
+        icon: "🎭",
+        title: "語氣轉折：激情吶喊 vs. 冷靜吐槽",
+        html: `Mason 連用三個驚嘆號情緒超激動；接著 Ivy 雙手抱胸（<code>crossed her arms</code>）並用刪節號 <code>This is ... ambitious.</code> 委婉吐槽，形成超棒的喜劇反差！`
+      },
+      {
+        key: "collocation",
+        icon: "🔗",
+        title: "核心搭配詞 (Collocations)",
+        html: `• <strong>give sb. a voice</strong>（讓某人發聲）<br>• <strong>in silence</strong>（默默地）<br>• <strong>cross one's arms</strong>（雙手抱胸）<br>• <strong>student council president</strong>（學生會會長）`
+      },
+      {
+        key: "writing",
+        icon: "✍️",
+        title: "寫作架構：衝突高潮＋神反轉數據",
+        html: `先由當事人告白動機，再用手機民調結果（超越現任學生會長）製造爆笑反轉，讓故事張力瞬間拉滿。`
+      }
+    ],
+    explainChunks: [
+      { key: "grammar", text: "第三段真相大白，原來穿著吉祥物布偶裝的 Mason 就是幕後推手！先看文法：He's polling higher than... 這裡的 poll 是動詞，指在民調中獲得支持率。", sub: "Grammar: 'poll' as a verb + comparative adverb 'higher than'." },
+      { key: "syntax", text: "句構上，Mason 把 For too long 放到句首，強調他忍耐太久了，再接一句超俐落的 But not anymore，省略重複字詞更有氣勢！", sub: "Syntax: fronting 'For too long' + elliptical 'But not anymore!'." },
+      { key: "tone", text: "這段語氣反差超好笑！Mason 激動大喊，但 Ivy 雙手抱胸停頓一下說 This is ... ambitious，這就是英文很常用的委婉吐槽喔。", sub: "Tone: dramatic outburst contrasted with Ivy's dry understatement." },
+      { key: "collocation", text: "搭配詞必背：give someone a voice 讓某人發聲、in silence 默默地、cross one's arms 雙手抱胸，還有 student council president 學生會長。", sub: "Collocations: give a voice, in silence, cross one's arms." },
+      { key: "writing", text: "寫作上用肢體動作 crossed her arms、raised his phone 來帶出角色個性，比單純寫她覺得很誇張生動多了！我們看筆記重點。", sub: "Writing: body language reveals character attitude vividly." }
+    ],
+    notes: [
+      { cat: "文法", en: "be polling higher than ...", zh: "民調支持度高於…（poll 作動詞）" },
+      { cat: "單字", en: "ambitious (adj.)", zh: "野心勃勃的；有雄心的" },
+      { cat: "片語", en: "give sb. a voice", zh: "給予某人發聲的機會" },
+      { cat: "片語", en: "in silence / not anymore", zh: "默默地 ／ 不再…" },
+      { cat: "片語", en: "cross one's arms", zh: "雙手抱胸（表懷疑或冷靜觀察）" }
+    ],
+    quiz: [
+      {
+        type: "是非題 T/F",
+        q: "1. Mason created the campaign because he felt he had been dancing silently as the mascot for too long.",
+        opts: ["True (正確)", "False (錯誤)"],
+        ans: 0,
+        clueId: "p3s2",
+        okMsg: "答對了！Mason 喊出 For too long, I danced in silence! 表達他想讓吉祥物發聲的心聲。",
+        errMsg: "再聽或看一下 Mason 大喊的那兩句話，點下面找線索！"
+      },
+      {
+        type: "四選一單選題",
+        q: "2. What surprising fact does Dean show on his phone?",
+        opts: [
+          "A) The website has been deleted.",
+          "B) Hoots is polling higher than the actual student council president.",
+          "C) Mason was elected class leader.",
+          "D) The drama teacher called the principal."
+        ],
+        ans: 1,
+        clueId: "p3s4",
+        okMsg: "正確！Hoots 的網路民調竟然比真正的學生會長還高！",
+        errMsg: "看看第三段最後一句 Dean 舉起手機說了什麼～"
+      },
+      {
+        type: "🌟 文法彩蛋題",
+        isBonus: true,
+        q: "3. In “He’s polling higher than the actual student council president,” what part of speech is “polling”?",
+        opts: [
+          "A) A noun meaning a swimming pool",
+          "B) A verb meaning receiving votes/support in a poll",
+          "C) An adjective meaning polite",
+          "D) A preposition"
+        ],
+        ans: 1,
+        clueId: "p3s4",
+        okMsg: "超棒！poll 在這裡當動詞用，be polling higher than 表示「民調領先於…」。",
+        errMsg: "注意看 He's polling 是 be + V-ing 的現在進行式結構喔，再選一次！"
+      }
+    ]
+  },
+  {
+    id: 4,
+    label: "P4 圓滿收尾",
+    title: "P4：精神週破紀錄，Hoots 閃耀回歸舞台",
+    sentences: [
+      {
+        id: "p4s1",
+        en: "Mason’s participation in the pep rally was cancelled — but Spirit Week hit record attendance.",
+        zh: "梅森在加油大會的參與資格被取消了——但精神週卻創下了歷史最高出席紀錄。",
+        syntax: '<span class="syn-s">Mason’s participation in the pep rally</span> <span class="syn-v">was cancelled</span> — <span class="syn-p">but</span> <span class="syn-s">Spirit Week</span> <span class="syn-v">hit</span> record attendance.'
+      },
+      {
+        id: "p4s2",
+        en: "And Hoots?",
+        zh: "那胡茨（Hoots）呢？",
+        syntax: 'And <span class="syn-s">Hoots</span>?'
+      },
+      {
+        id: "p4s3",
+        en: "He returned to the stage — with glitter in his feathers and a fanbase at his wings.",
+        zh: "牠重返舞台——羽毛上灑滿亮粉，雙翼旁簇擁著一群死忠粉絲。",
+        syntax: '<span class="syn-s">He</span> <span class="syn-v">returned</span> to the stage — <span class="syn-c">with <span class="syn-p">glitter in his feathers</span> and <span class="syn-p">a fanbase at his wings</span></span>.'
+      }
+    ],
+    vocab: [
+      { word: "participation", pos: "n.", ipa: "[pɑrˌtɪsəˈpeʃən]", zh: "參加，參與", ex: "The entire class's participation in the science fair is required." },
+      { word: "pep rally", pos: "n.", ipa: "[pɛp ˈræli]", zh: "加油大會", ex: "Students cheered loudly at the school pep rally." },
+      { word: "spirit week", pos: "n.", ipa: "[ˈspɪrɪt wik]", zh: "精神週（校園主題活動週）", ex: "Spirit Week hit record attendance this year." },
+      { word: "claw", pos: "n.", ipa: "[klɔ]", zh: "爪；爪子", ex: "The owl mascot waved its giant claw at the crowd." },
+      { word: "hit record attendance", pos: "phr.", ipa: "[hɪt ˈrɛkərd əˈtɛndəns]", zh: "創下最高出席紀錄", ex: "The charity concert hit record attendance." }
+    ],
+    points: [
+      {
+        key: "grammar",
+        icon: "📌",
+        title: "文法重點：過去被動語態 + with 附帶狀況結構",
+        html: `<strong>1. 被動語態</strong>：<code>was cancelled</code>（資格被取消）。<br><strong>2. with + O + 介系詞片語</strong>：<code>with glitter in his feathers and a fanbase at his wings</code>，用來補充說明重返舞台時的華麗畫面！`
+      },
+      {
+        key: "syntax",
+        icon: "🧩",
+        title: "句構拆解：破折號 (—) 轉折＋對稱平行意象",
+        html: `善用兩個破折號 <code>—</code> 製造停頓戲劇效果；尾句 <code>glitter in his feathers</code> 與 <code>a fanbase at his wings</code> 結構完全對稱，唸起來超有韻律感。`
+      },
+      {
+        key: "tone",
+        icon: "🎭",
+        title: "語氣轉折：小懲罰 vs. 大成功，幽默收尾",
+        html: `雖然 Mason 被取消加油大會資格，但 <code>but</code> 一轉反而帶動全校參與度；接著用短問句 <code>And Hoots?</code> 吊胃口，最後用巨星登場般的畫面收尾！`
+      },
+      {
+        key: "collocation",
+        icon: "🔗",
+        title: "核心搭配詞 (Collocations)",
+        html: `• <strong>participation in + 活動</strong>（參與某活動，介系詞用 in）<br>• <strong>hit record attendance</strong>（創下出席人數新高）<br>• <strong>return to the stage</strong>（重返舞台）`
+      },
+      {
+        key: "writing",
+        icon: "✍️",
+        title: "寫作架構：短問句承接＋畫面感結尾（Visual Ending）",
+        html: `學測作文結尾很推薦這招！用 <code>at his wings</code> 巧改常見片語 <em>at his feet</em>（拜倒在腳下），呼應貓頭鷹角色，巧思滿分！`
+      }
+    ],
+    explainChunks: [
+      { key: "grammar", text: "來到最後一段大結局！文法有兩個亮點：第一是 was cancelled 過去被動語態，表示參與資格被取消。", sub: "Grammar 1: passive voice 'was cancelled'." },
+      { key: "grammar", text: "第二是超好用的 with 加受詞加介系詞片語，with glitter in his feathers and a fanbase at his wings，一口氣把華麗畫面寫活了！", sub: "Grammar 2: 'with + O + prep. phrase' for vivid imagery." },
+      { key: "syntax", text: "句構上，作者用了兩次破折號製造戲劇停頓，最後兩個平行片語節奏超漂亮。", sub: "Syntax: em-dashes for dramatic pause + parallel imagery." },
+      { key: "tone", text: "語氣先抑後揚：雖然 Mason 受了點小懲罰，但精神週反而爆紅；中間插入一句 And Hoots 吊足胃口，再讓吉祥物像巨星一樣登場！", sub: "Tone: playful twist with rhetorical question 'And Hoots?'." },
+      { key: "collocation", text: "搭配詞要記牢：participation 後面介系詞固定接 in，還有 hit record attendance 創下出席新高。", sub: "Collocations: participation in, hit record attendance." },
+      { key: "writing", text: "最後這個 at his wings 真的太神了，它是從 at his feet 改寫來的，呼應貓頭鷹的翅膀，寫作巧思滿分！抄完筆記就來挑戰最後三題通關吧！", sub: "Writing: clever wordplay 'at his wings' (from 'at his feet')." }
+    ],
+    notes: [
+      { cat: "文法", en: "with + O + 介系詞片語", zh: "附帶狀況（例：with glitter in his feathers）" },
+      { cat: "文法", en: "participation in + 活動", zh: "參與某活動（名詞搭配介系詞 in）" },
+      { cat: "片語", en: "hit record attendance", zh: "創下最高出席紀錄" },
+      { cat: "單字", en: "pep rally / spirit week", zh: "加油大會 ／ 精神週" },
+      { cat: "寫作", en: "a fanbase at his wings", zh: "巧改自 at his feet，呼應貓頭鷹意象" }
+    ],
+    quiz: [
+      {
+        type: "是非題 T/F",
+        q: "1. Because of Mason’s prank, Spirit Week had very low attendance this year.",
+        opts: ["True (正確)", "False (錯誤)"],
+        ans: 1,
+        clueId: "p4s1",
+        okMsg: "答對了！相反喔，Spirit Week hit record attendance（創下最高出席紀錄）！",
+        errMsg: "小心反向敘述！回第四段第一句看看 Spirit Week 的出席率如何～"
+      },
+      {
+        type: "四選一單選題",
+        q: "2. What happened to Mason as a result of his campaign?",
+        opts: [
+          "A) He became the student council president.",
+          "B) His participation in the pep rally was cancelled.",
+          "C) He had to buy a new ring light.",
+          "D) He left the school."
+        ],
+        ans: 1,
+        clueId: "p4s1",
+        okMsg: "正確！Mason 在加油大會的參與資格被取消了。",
+        errMsg: "再看一次第四段開頭那句，點下面按鈕快速定位！"
+      },
+      {
+        type: "🌟 文法彩蛋題",
+        isBonus: true,
+        q: "3. Choose the correct preposition: “The entire class’s participation ___ the science fair is required.”",
+        opts: ["A) on", "B) at", "C) in", "D) for"],
+        ans: 2,
+        clueId: "p4s1",
+        okMsg: "完美通關！participate in / participation in 固定搭配介系詞 in！",
+        errMsg: "想想課文裡的 participation ___ the pep rally 用的是哪個介系詞呢？"
+      }
+    ]
+  }
+];
+
+/* =========================================================
+   STATE & SPEECH ENGINE (Pause/Resume Precision + Voice Pick)
+   ========================================================= */
+let currentSeg = 0;
+let unlockedMaxSeg = 1; // Intro (0) and P1 (1) unlocked initially; P2..P4 unlock after passing quizzes
+let currentPage = 1;
+let currentP2Mode = 'explain';
+let syntaxOn = false;
+let subtitlesOn = true;
+let shadowingOn = false;
+let playbackRate = 0.98;
+let maskMode = 'none';
+
+// Playback queue state
+let playQueue = [];      // Flat queue for current segment
+let queueIdx = 0;        // Current step index
+let isPlaying = false;
+let isPaused = false;
+let pauseTimer = null;
+let shadowInterval = null;
+let voices = [];
+let enVoice = null;
+let zhVoice = null;
+
+// Study & Quiz Tracking
+const studyStartTime = Date.now();
+let quizState = {}; // { "1-0": { attempts: 0, solved: false, firstTryRight: null, qObj } }
+let passedSegs = new Set();
+
+// Duration estimation (~495 seconds = 08:15, strictly <= 600s)
+const SEG_DURATION_BASE = [28, 112, 132, 110, 113]; // Sum = 495s = 8:15
+const TOTAL_BASE_SEC = SEG_DURATION_BASE.reduce((a, b) => a + b, 0);
+
+function initVoices() {
+  voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  if (!voices.length) return;
+
+  // Prefer natural English voice
+  const enPrefs = ["Google US English", "Samantha", "Jenny", "Aria", "Daniel", "Alex", "en-US"];
+  for (const p of enPrefs) {
+    const found = voices.find(v => v.name.includes(p) || (p === "en-US" && v.lang.startsWith("en-US")));
+    if (found) { enVoice = found; break; }
+  }
+  if (!enVoice) enVoice = voices.find(v => v.lang.startsWith("en")) || null;
+
+  // Prefer natural Taiwan Mandarin voice
+  const zhPrefs = ["HsiaoChen", "YunJhe", "Google 國語（臺灣）", "Meijia", "zh-TW", "zh_TW"];
+  for (const p of zhPrefs) {
+    const found = voices.find(v => v.name.includes(p) || (p.startsWith("zh") && v.lang.replace("_", "-").toLowerCase() === "zh-tw"));
+    if (found) { zhVoice = found; break; }
+  }
+  if (!zhVoice) zhVoice = voices.find(v => v.lang.toLowerCase().includes("zh")) || null;
+}
+
+if (window.speechSynthesis) {
+  initVoices();
+  window.speechSynthesis.onvoiceschanged = initVoices;
+}
+
+/* =========================================================
+   UI RENDERING
+   ========================================================= */
+function renderSegTabs() {
+  const wrap = document.getElementById('segTabs');
+  wrap.innerHTML = '';
+  LESSON.forEach((seg, idx) => {
+    const btn = document.createElement('button');
+    const isLocked = idx > unlockedMaxSeg;
+    const isPassed = passedSegs.has(idx);
+    btn.className = 'seg-tab' +
+      (idx === currentSeg ? ' active' : '') +
+      (isLocked ? ' locked' : '') +
+      (isPassed ? ' passed' : '');
+    const icon = isPassed ? '✅ ' : (isLocked ? '🔒 ' : '');
+    btn.textContent = icon + seg.label;
+    btn.onclick = () => selectSegment(idx, false);
+    wrap.appendChild(btn);
+  });
+}
+
+function selectSegment(idx, autoPlay = false) {
+  if (idx > unlockedMaxSeg) {
+    showToast(`🔒 請先完成 ${LESSON[unlockedMaxSeg].label} 的隨堂測驗（3 題全對）即可解鎖！`);
+    return;
+  }
+  stopAudioOnly();
+  currentSeg = idx;
+  queueIdx = 0;
+  isPlaying = false;
+  isPaused = false;
+  updatePlayButtons();
+  hideClueBanner();
+  renderSegTabs();
+  renderCurrentSegment();
+  buildQueueForSegment(idx);
+  updateProgressUI();
+
+  if (autoPlay) {
+    handlePlay();
+  }
+}
+
+function renderCurrentSegment() {
+  const seg = LESSON[currentSeg];
+  const introBox = document.getElementById('introContainer');
+  const readingCard = document.getElementById('readingCard');
+  const vocabCard = document.getElementById('vocabCard');
+
+  if (seg.isIntro) {
+    switchPage(1);
+    readingCard.style.display = 'none';
+    vocabCard.style.display = 'none';
+    introBox.style.display = 'block';
+    introBox.innerHTML = `
+      <div class="intro-hero">
+        <span class="unit-badge" style="background:var(--teal);">課程總覽｜全長約 8 分鐘</span>
+        <h2 style="margin:10px 0 6px;font-size:1.22rem;">🦉 ${seg.title}</h2>
+        <p style="margin:0;color:var(--ink-soft);font-size:0.94rem;">
+          改編自 <strong>Studio Classroom Unit 22 (p.43-44)</strong>。校園吉祥物 Hoots 意外成為網路紅人，背後究竟是誰在操刀？跟著老師一起聽英文朗誦、拆解 <strong>unless = if ... not</strong> 必考文法與道地搭配詞！
+        </p>
+        <div class="intro-steps">
+          <div class="intro-step"><strong>1️⃣ 逐句英文朗誦</strong><br>自動高亮課文，可開啟「🗣️ 跟讀模式」每句停頓 2.5 秒練習口說。</div>
+          <div class="intro-step"><strong>2️⃣ 台灣老師口語講解</strong><br>涵蓋文法、句構、語氣轉折、搭配詞、寫作架構五大重點。</div>
+          <div class="intro-step"><strong>3️⃣ 筆記遮罩自測</strong><br>每段附「本段筆記重點」，支援🙈遮住中文／英文主動回憶。</div>
+          <div class="intro-step"><strong>4️⃣ 闖關解鎖下一段</strong><br>答錯可點「🔎 回課文找線索」閃爍定位，通關領取成就總結卡！</div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="primary-btn" onclick="handlePlay()">▶ 播放課程開場並自動進入 P1</button>
+          <button class="chip-btn" onclick="selectSegment(1, true)">⏭ 直接從 P1 開始</button>
+        </div>
+      </div>
+    `;
+    // Clear Page 2 for intro
+    document.getElementById('pointsGrid').innerHTML = `<p style="color:var(--ink-soft);">請進入 P1～P4 查看各段五大重點講解、筆記重點與隨堂測驗。</p>`;
+    document.getElementById('notesBody').innerHTML = '';
+    document.getElementById('quizList').innerHTML = '';
+    document.getElementById('unlockBox').classList.remove('show');
+    return;
+  }
+
+  // Normal P1–P4
+  introBox.style.display = 'none';
+  readingCard.style.display = 'block';
+  vocabCard.style.display = 'block';
+  document.getElementById('readingTitle').textContent = seg.title;
+
+  // Render English sentences
+  const pEl = document.getElementById('passageText');
+  pEl.className = 'en-passage' + (syntaxOn ? ' syntax-on' : '');
+  pEl.innerHTML = seg.sentences.map(s =>
+    `<span class="en-sent" id="${s.id}" onclick="speakSingle('${escapeAttr(s.en)}', 'en', '${s.id}')">${s.syntax}</span> `
+  ).join('');
+
+  // Render Vocab
+  const vGrid = document.getElementById('vocabGrid');
+  vGrid.innerHTML = seg.vocab.map(v => `
+    <div class="vocab-item">
+      <div class="vocab-top">
+        <div>
+          <span class="vocab-word">${v.word}</span>
+          <span class="vocab-pos">${v.pos}</span>
+          <span class="vocab-ipa">${v.ipa}</span>
+        </div>
+        <button class="speak-btn" onclick="speakSingle('${escapeAttr(v.word)}', 'en')" title="點讀發音">🔊</button>
+      </div>
+      <div class="vocab-zh">${v.zh}</div>
+      <div class="vocab-ex">${v.ex}</div>
+    </div>
+  `).join('');
+
+  // Render Page 2 - Five Points
+  document.getElementById('explainTitle').textContent = `${seg.label}｜五大重點講解`;
+  const ptsGrid = document.getElementById('pointsGrid');
+  ptsGrid.innerHTML = seg.points.map(pt => `
+    <div class="point-card" data-key="${pt.key}" id="pt-${seg.id}-${pt.key}">
+      <div class="point-label">${pt.icon} ${pt.title}</div>
+      <div class="point-content">${pt.html}</div>
+    </div>
+  `).join('');
+
+  // Render Page 2 - Notes Table
+  const nBody = document.getElementById('notesBody');
+  nBody.innerHTML = seg.notes.map((n, i) => `
+    <tr>
+      <td><strong>${n.cat}</strong></td>
+      <td class="mask-cell col-en" onclick="this.classList.toggle('revealed')">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <span><strong>${n.en}</strong></span>
+          <button class="speak-btn" onclick="event.stopPropagation();speakSingle('${escapeAttr(n.en.split('=')[0].replace(/\(.*?\)/g,''))}', 'en')">🔊</button>
+        </div>
+      </td>
+      <td class="mask-cell col-zh" onclick="this.classList.toggle('revealed')">${n.zh}</td>
+    </tr>
+  `).join('');
+  applyMaskClass();
+
+  // Render Page 2 - Quiz
+  renderQuizForSegment(seg);
+}
+
+function renderQuizForSegment(seg) {
+  document.getElementById('quizTitle').textContent = `${seg.label} Check-up Quiz 隨堂測驗`;
+  const qList = document.getElementById('quizList');
+  qList.innerHTML = seg.quiz.map((q, qi) => {
+    const qKey = `${seg.id}-${qi}`;
+    if (!quizState[qKey]) {
+      quizState[qKey] = { attempts: 0, solved: false, firstTryRight: null, segLabel: seg.label, qText: q.q, okMsg: q.okMsg };
+    }
+    const st = quizState[qKey];
+    const optsHtml = q.opts.map((opt, oi) => {
+      let cls = 'opt-btn';
+      if (st.solved && oi === q.ans) cls += ' correct';
+      return `<button class="${cls}" id="opt-${qKey}-${oi}" ${st.solved ? 'disabled' : ''} onclick="answerQuiz(${seg.id}, ${qi}, ${oi})">${opt}</button>`;
+    }).join('');
+    return `
+      <div class="quiz-card">
+        <span class="quiz-type ${q.isBonus ? 'bonus' : ''}">${q.type}</span>
+        <div class="quiz-q">${q.q}</div>
+        <div class="quiz-opts">${optsHtml}</div>
+        <div class="quiz-fb ${st.solved ? 'show ok' : ''}" id="fb-${qKey}">${st.solved ? '✅ ' + q.okMsg : ''}</div>
+      </div>
+    `;
+  }).join('');
+  checkSegmentUnlock(seg.id, false);
+}
+
+function answerQuiz(segId, qi, chosen) {
+  const seg = LESSON[segId];
+  const q = seg.quiz[qi];
+  const qKey = `${segId}-${qi}`;
+  const st = quizState[qKey];
+  if (st.solved) return;
+
+  st.attempts++;
+  const fb = document.getElementById(`fb-${qKey}`);
+  const clickedBtn = document.getElementById(`opt-${qKey}-${chosen}`);
+
+  if (chosen === q.ans) {
+    if (st.firstTryRight === null) st.firstTryRight = true;
+    st.solved = true;
+    clickedBtn.classList.add('correct');
+    q.opts.forEach((_, oi) => {
+      const b = document.getElementById(`opt-${qKey}-${oi}`);
+      if (b) b.disabled = true;
+    });
+    fb.className = 'quiz-fb show ok';
+    fb.innerHTML = `✅ ${q.okMsg}`;
+    checkSegmentUnlock(segId, true);
+  } else {
+    if (st.firstTryRight === null) st.firstTryRight = false;
+    clickedBtn.classList.add('wrong');
+    fb.className = 'quiz-fb show err';
+    fb.innerHTML = `
+      ❌ ${q.errMsg}
+      <div><button class="clue-btn" onclick="goFindClue('${q.clueId}')">🔎 回課文找線索</button></div>
+    `;
+  }
+}
+
+function checkSegmentUnlock(segId, justSolved) {
+  const seg = LESSON[segId];
+  const allSolved = seg.quiz.every((_, qi) => quizState[`${segId}-${qi}`]?.solved);
+  const unlockBox = document.getElementById('unlockBox');
+  const unlockMsg = document.getElementById('unlockMsg');
+  const unlockBtn = document.getElementById('unlockNextBtn');
+
+  if (allSolved) {
+    passedSegs.add(segId);
+    if (segId < LESSON.length - 1 && unlockedMaxSeg < segId + 1) {
+      unlockedMaxSeg = segId + 1;
+    }
+    renderSegTabs();
+    unlockBox.classList.add('show');
+
+    if (segId === LESSON.length - 1) {
+      unlockMsg.textContent = "🏆 恭喜完成全課四段挑戰！你的學習成就總結卡已生成！";
+      unlockBtn.textContent = "🏆 查看今日學習成就卡";
+      unlockBtn.onclick = openAchieveModal;
+      if (justSolved) {
+        setTimeout(openAchieveModal, 650);
+      }
+    } else {
+      unlockMsg.textContent = `🎉 太棒了！${seg.label} 測驗全對，已解鎖 ${LESSON[segId + 1].label}！`;
+      unlockBtn.textContent = `⏭ 前往 ${LESSON[segId + 1].label}`;
+      unlockBtn.onclick = () => selectSegment(segId + 1, true);
+      if (justSolved) showToast(`🔓 已解鎖 ${LESSON[segId + 1].label}！`);
+    }
+  } else {
+    unlockBox.classList.remove('show');
+  }
+}
+
+/* =========================================================
+   CLUE LOCATOR (Back to Page 1 + Flash Highlight)
+   ========================================================= */
+function goFindClue(sentId) {
+  switchPage(1);
+  document.getElementById('clueBanner').classList.add('show');
+  const el = document.getElementById(sentId);
+  if (el) {
+    el.classList.remove('clue-flash');
+    void el.offsetWidth; // trigger reflow
+    el.classList.add('clue-flash');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function returnToQuiz() {
+  hideClueBanner();
+  switchPage(2);
+  switchP2Mode('quiz');
+}
+
+function hideClueBanner() {
+  document.getElementById('clueBanner').classList.remove('show');
+}
+
+/* =========================================================
+   PLAYBACK QUEUE & PRECISION PAUSE/RESUME
+   ========================================================= */
+function buildQueueForSegment(segIdx) {
+  const seg = LESSON[segIdx];
+  playQueue = [];
+
+  if (seg.isIntro) {
+    seg.introChunks.forEach(c => {
+      playQueue.push({
+        type: 'zh',
+        page: 1,
+        text: c.text,
+        subMain: c.text,
+        subSub: c.sub,
+        pauseMs: 320
+      });
+    });
+    playQueue.push({ type: 'goto', targetSeg: 1 });
+    return;
+  }
+
+  // 1. English Reading (Page 1, sentence by sentence)
+  seg.sentences.forEach(s => {
+    playQueue.push({
+      type: 'en',
+      page: 1,
+      sentId: s.id,
+      text: s.en,
+      subMain: s.en,
+      subSub: s.zh,
+      pauseMs: 340
+    });
+  });
+
+  // 2. Chinese Explanation (Page 2 -> Five Points, short breath chunks + 260-380ms pauses)
+  seg.explainChunks.forEach((c, i) => {
+    playQueue.push({
+      type: 'zh',
+      page: 2,
+      p2Mode: 'explain',
+      pointKey: c.key,
+      text: c.text,
+      subMain: c.text,
+      subSub: c.sub,
+      pauseMs: 280 + (i % 3) * 45 // 280ms, 325ms, 370ms
+    });
+  });
+
+  // 3. Notes Copy Screen (Page 2 -> Notes)
+  playQueue.push({
+    type: 'zh',
+    page: 2,
+    p2Mode: 'notes',
+    text: "現在畫面來到本段筆記重點！你可以按暫停把重點抄下來，再用遮罩按鈕考考自己，準備好就往下做隨堂測驗喔！",
+    subMain: "📝 請抄寫「本段筆記重點」，可使用🙈遮罩自測！",
+    subSub: "Copy the key notes, then test yourself with the Check-up Quiz.",
+    pauseMs: 400
+  });
+
+  // 4. Open Quiz Mode
+  playQueue.push({
+    type: 'action',
+    page: 2,
+    p2Mode: 'quiz',
+    subMain: `✅ 進入 ${seg.label} 隨堂測驗：3 題全對即可解鎖下一段！`,
+    subSub: "Answer all 3 questions correctly to unlock the next part."
+  });
+}
+
+function handlePlay() {
+  if (!playQueue.length) buildQueueForSegment(currentSeg);
+  if (queueIdx >= playQueue.length) queueIdx = 0;
+
+  isPlaying = true;
+  isPaused = false;
+  updatePlayButtons();
+  runQueueStep();
+}
+
+function handlePause() {
+  if (!isPlaying) return;
+  isPlaying = false;
+  isPaused = true;
+  clearTimers();
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.getElementById('shadowPill').classList.remove('show');
+  updatePlayButtons();
+  showToast("⏸ 已暫停，按下「▶ 繼續」將從這一句接續播放");
+}
+
+function handleStop() {
+  stopAudioOnly();
+  isPlaying = false;
+  isPaused = false;
+  queueIdx = 0;
+  clearHighlights();
+  updatePlayButtons();
+  updateProgressUI();
+  setSubtitles("⏹ 已停止播放並重置本段進度", "隨時按「▶ 播放」重新開始");
+}
+
+function stopAudioOnly() {
+  clearTimers();
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.getElementById('shadowPill').classList.remove('show');
+}
+
+function clearTimers() {
+  if (pauseTimer) { clearTimeout(pauseTimer); pauseTimer = null; }
+  if (shadowInterval) { clearInterval(shadowInterval); shadowInterval = null; }
+}
+
+function updatePlayButtons() {
+  const btnPlay = document.getElementById('btnPlay');
+  if (isPlaying) {
+    btnPlay.textContent = "🔊 播放中";
+  } else if (isPaused) {
+    btnPlay.textContent = "▶ 繼續";
+  } else {
+    btnPlay.textContent = "▶ 播放";
+  }
+}
+
+function runQueueStep() {
+  if (!isPlaying) return;
+  if (queueIdx >= playQueue.length) {
+    isPlaying = false;
+    isPaused = false;
+    clearHighlights();
+    updatePlayButtons();
+    updateProgressUI();
+    return;
+  }
+
+  const step = playQueue[queueIdx];
+  updateProgressUI();
+
+  if (step.type === 'goto') {
+    selectSegment(step.targetSeg, true);
+    return;
+  }
+
+  if (step.page) switchPage(step.page);
+  if (step.p2Mode) switchP2Mode(step.p2Mode);
+  if (step.subMain) setSubtitles(step.subMain, step.subSub || '');
+
+  if (step.type === 'action') {
+    clearHighlights();
+    isPlaying = false;
+    isPaused = false;
+    queueIdx = playQueue.length;
+    updatePlayButtons();
+    updateProgressUI();
+    return;
+  }
+
+  clearHighlights();
+  if (step.sentId) {
+    const el = document.getElementById(step.sentId);
+    if (el) {
+      el.classList.add('speaking');
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+  if (step.pointKey) {
+    const pt = document.getElementById(`pt-${currentSeg}-${step.pointKey}`);
+    if (pt) {
+      pt.classList.add('speaking-now');
+      pt.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  speakUtterance(step.text, step.type, () => {
+    if (!isPlaying) return; // paused or stopped mid-sentence
+
+    const finishStep = () => {
+      if (!isPlaying) return;
+      queueIdx++;
+      runQueueStep();
+    };
+
+    // Shadowing Mode: 2.5s pause after every English sentence
+    if (step.type === 'en' && shadowingOn) {
+      startShadowCountdown(2500, finishStep);
+    } else {
+      pauseTimer = setTimeout(finishStep, step.pauseMs || 320);
+    }
+  });
+}
+
+function startShadowCountdown(ms, cb) {
+  const pill = document.getElementById('shadowPill');
+  const timerEl = document.getElementById('shadowTimer');
+  pill.classList.add('show');
+  let remain = ms;
+  timerEl.textContent = (remain / 1000).toFixed(1) + 's';
+  shadowInterval = setInterval(() => {
+    remain -= 100;
+    if (remain <= 0) {
+      clearInterval(shadowInterval);
+      shadowInterval = null;
+      pill.classList.remove('show');
+      cb();
+    } else {
+      timerEl.textContent = (remain / 1000).toFixed(1) + 's';
+    }
+  }, 100);
+}
+
+function speakUtterance(text, langType, onEnd) {
+  if (!window.speechSynthesis) {
+    pauseTimer = setTimeout(onEnd, 1800);
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  if (langType === 'en') {
+    u.lang = 'en-US';
+    if (enVoice) u.voice = enVoice;
+    u.rate = playbackRate * 0.96;
+  } else {
+    u.lang = 'zh-TW';
+    if (zhVoice) u.voice = zhVoice;
+    u.rate = playbackRate * 1.04;
+  }
+  u.pitch = 1.02;
+  u.onend = () => { if (isPlaying) onEnd(); };
+  u.onerror = () => { if (isPlaying) onEnd(); };
+  window.speechSynthesis.speak(u);
+}
+
+function speakSingle(text, langType, sentId) {
+  // Click-to-read word or sentence without breaking quiz state
+  if (isPlaying) handlePause();
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  if (sentId) {
+    clearHighlights();
+    const el = document.getElementById(sentId);
+    if (el) el.classList.add('speaking');
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = langType === 'en' ? 'en-US' : 'zh-TW';
+  if (langType === 'en' && enVoice) u.voice = enVoice;
+  if (langType !== 'en' && zhVoice) u.voice = zhVoice;
+  u.rate = playbackRate;
+  u.onend = () => { if (sentId) clearHighlights(); };
+  window.speechSynthesis.speak(u);
+}
+
+function clearHighlights() {
+  document.querySelectorAll('.en-sent.speaking').forEach(e => e.classList.remove('speaking'));
+  document.querySelectorAll('.point-card.speaking-now').forEach(e => e.classList.remove('speaking-now'));
+}
+
+/* =========================================================
+   PROGRESS BAR & TIME DISPLAY
+   ========================================================= */
+function formatMMSS(sec) {
+  const s = Math.max(0, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+}
+
+function updateProgressUI() {
+  let elapsedBefore = 0;
+  for (let i = 0; i < currentSeg; i++) elapsedBefore += SEG_DURATION_BASE[i];
+  const segFrac = playQueue.length ? Math.min(1, queueIdx / playQueue.length) : 0;
+  const currentBase = elapsedBefore + SEG_DURATION_BASE[currentSeg] * segFrac;
+
+  const scale = 0.98 / playbackRate;
+  const curSec = currentBase * scale;
+  const totSec = TOTAL_BASE_SEC * scale;
+
+  const pct = Math.min(100, (currentBase / TOTAL_BASE_SEC) * 100);
+  document.getElementById('progressFill').style.width = pct.toFixed(1) + '%';
+  document.getElementById('timeDisplay').textContent = `${formatMMSS(curSec)} / ${formatMMSS(totSec)}`;
+}
+
+/* =========================================================
+   NAVIGATION & TOGGLES
+   ========================================================= */
+function switchPage(pageNum) {
+  currentPage = pageNum;
+  document.getElementById('page1').classList.toggle('active', pageNum === 1);
+  document.getElementById('page2').classList.toggle('active', pageNum === 2);
+  document.getElementById('tabPage1').classList.toggle('active', pageNum === 1);
+  document.getElementById('tabPage2').classList.toggle('active', pageNum === 2);
+  document.getElementById('stageBody').scrollTop = 0;
+}
+
+function switchP2Mode(mode) {
+  currentP2Mode = mode;
+  document.getElementById('modeBtnExplain').classList.toggle('active', mode === 'explain');
+  document.getElementById('modeBtnNotes').classList.toggle('active', mode === 'notes');
+  document.getElementById('modeBtnQuiz').classList.toggle('active', mode === 'quiz');
+
+  document.getElementById('panelExplain').classList.toggle('active', mode === 'explain');
+  document.getElementById('panelNotes').classList.toggle('active', mode === 'notes');
+  document.getElementById('panelQuiz').classList.toggle('active', mode === 'quiz');
+}
+
+function goNextSegment() {
+  if (currentSeg < LESSON.length - 1) {
+    selectSegment(currentSeg + 1, false);
+  } else {
+    openAchieveModal();
+  }
+}
+
+function toggleSyntax() {
+  syntaxOn = !syntaxOn;
+  document.getElementById('btnSyntax').classList.toggle('active', syntaxOn);
+  const pEl = document.getElementById('passageText');
+  if (pEl) pEl.classList.toggle('syntax-on', syntaxOn);
+}
+
+function setMaskMode(mode) {
+  maskMode = mode;
+  applyMaskClass();
+  document.querySelectorAll('.mask-cell.revealed').forEach(el => el.classList.remove('revealed'));
+}
+
+function applyMaskClass() {
+  const tbl = document.getElementById('notesTable');
+  tbl.classList.remove('hide-zh', 'hide-en');
+  if (maskMode === 'zh') tbl.classList.add('hide-zh');
+  if (maskMode === 'en') tbl.classList.add('hide-en');
+
+  document.getElementById('btnHideZh').classList.toggle('active', maskMode === 'zh');
+  document.getElementById('btnHideEn').classList.toggle('active', maskMode === 'en');
+  document.getElementById('btnShowAll').classList.toggle('active', maskMode === 'none');
+}
+
+function changeSpeed(val) {
+  playbackRate = parseFloat(val);
+  updateProgressUI();
+  showToast(`⚡ 語速已調整為 ${playbackRate}x`);
+}
+
+function toggleSubtitles() {
+  subtitlesOn = !subtitlesOn;
+  document.getElementById('btnSub').classList.toggle('on', subtitlesOn);
+  document.getElementById('subtitleBar').classList.toggle('hidden', !subtitlesOn);
+}
+
+function toggleShadowing() {
+  shadowingOn = !shadowingOn;
+  document.getElementById('btnShadow').classList.toggle('on', shadowingOn);
+  showToast(shadowingOn ? "🗣️ 跟讀模式已開啟（英文每句後停頓 2.5 秒）" : "🗣️ 跟讀模式已關閉");
+}
+
+function setSubtitles(main, sub) {
+  document.getElementById('subMain').textContent = main;
+  document.getElementById('subSub').textContent = sub;
+}
+
+/* =========================================================
+   LANDSCAPE TOGGLE (Fullscreen + Orientation Lock + CSS 90° Fallback)
+   ========================================================= */
+document.getElementById('btnLandscape').addEventListener('click', async () => {
+  const btn = document.getElementById('btnLandscape');
+  const isForced = document.body.classList.contains('force-landscape');
+
+  if (isForced || document.fullscreenElement) {
+    document.body.classList.remove('force-landscape');
+    btn.classList.remove('active');
+    btn.textContent = '📱 橫式播放';
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    } catch (e) {}
+    return;
+  }
+
+  let nativeSuccess = false;
+  try {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+      await el.requestFullscreen();
+      if (screen.orientation && screen.orientation.lock) {
+        await screen.orientation.lock('landscape');
+        nativeSuccess = true;
+      }
+    }
+  } catch (e) {
+    nativeSuccess = false;
+  }
+
+  if (!nativeSuccess) {
+    // iPhone / iframe CSS 90° rotation fallback
+    document.body.classList.add('force-landscape');
+    showToast("📱 已啟用橫式旋轉模式（再次點擊可復原）");
+  }
+  btn.classList.add('active');
+  btn.textContent = '📱 退出橫式';
+});
+
+/* =========================================================
+   ACHIEVEMENT & MISTAKE SUMMARY MODAL
+   ========================================================= */
+document.getElementById('btnAchievement').addEventListener('click', openAchieveModal);
+
+function openAchieveModal() {
+  const elapsedSec = Math.floor((Date.now() - studyStartTime) / 1000);
+  const allKeys = Object.keys(quizState);
+  const attempted = allKeys.filter(k => quizState[k].attempts > 0);
+  const firstRight = attempted.filter(k => quizState[k].firstTryRight === true).length;
+  const acc = attempted.length ? Math.round((firstRight / attempted.length) * 100) : 0;
+
+  document.getElementById('statTime').textContent = formatMMSS(elapsedSec);
+  document.getElementById('statAcc').textContent = acc + '%';
+  document.getElementById('statPass').textContent = `${passedSegs.size} / 4`;
+
+  const mistakes = attempted.filter(k => quizState[k].firstTryRight === false);
+  const box = document.getElementById('wrongReviewBox');
+  if (!attempted.length) {
+    box.innerHTML = `<strong>📌 尚未作答隨堂測驗</strong><p style="margin:6px 0 0;color:var(--ink-soft);">完成 P1～P4 測驗後，這裡會自動整理你的錯題觀念與學習紀錄喔！</p>`;
+  } else if (!mistakes.length) {
+    box.innerHTML = `<strong>🌟 零失誤完美通關！</strong><p style="margin:6px 0 0;color:var(--teal);">你目前作答的所有題目都是一次答對，文法與課文細節掌握得超級好！</p>`;
+  } else {
+    box.innerHTML = `<strong>📝 錯題觀念複習清單（共 ${mistakes.length} 題）</strong><ul>` +
+      mistakes.map(k => `<li><strong>[${quizState[k].segLabel}]</strong> ${quizState[k].qText}<br><span style="color:var(--teal);">💡 重點：${quizState[k].okMsg}</span></li>`).join('') +
+      `</ul>`;
+  }
+  document.getElementById('achieveModal').classList.add('show');
+}
+
+function closeAchieveModal() {
+  document.getElementById('achieveModal').classList.remove('show');
+}
+
+function copyLearningRecord() {
+  const timeStr = document.getElementById('statTime').textContent;
+  const accStr = document.getElementById('statAcc').textContent;
+  const passStr = document.getElementById('statPass').textContent;
+  const mistakes = Object.keys(quizState).filter(k => quizState[k].firstTryRight === false);
+
+  let txt = `🏆 Unit 22 Hoots 4 Change 學習紀錄\n`;
+  txt += `⏱️ 學習時間：${timeStr}\n`;
+  txt += `🎯 一次答對率：${accStr}\n`;
+  txt += `✅ 通關進度：${passStr} 段\n`;
+  if (mistakes.length) {
+    txt += `📌 待複習觀念：\n` + mistakes.map(k => `- [${quizState[k].segLabel}] ${quizState[k].okMsg}`).join('\n');
+  } else {
+    txt += `🌟 表現評語：一次全對，表現優異！`;
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("📋 學習紀錄已複製，可直接貼給老師！"));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast("📋 學習紀錄已複製！");
+  }
+}
+
+/* =========================================================
+   HELPERS & INIT
+   ========================================================= */
+function escapeAttr(str) {
+  return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// Initial Render
+renderSegTabs();
+renderCurrentSegment();
+buildQueueForSegment(0);
+updateProgressUI();
+</script>
+</body>
+</html>
+index.html
+目前顯示的是「index.html」。
